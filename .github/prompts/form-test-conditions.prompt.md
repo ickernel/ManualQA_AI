@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: test-condition-designer
 description: Create high-level test conditions from analyzed requirements.
 ---

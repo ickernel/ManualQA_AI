@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: test-data-manager
 description: Create test data on an environment from test case preconditions.
 ---

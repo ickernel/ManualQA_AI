@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: mock-document-generator
 description: Generate a synthetic mock document of a given type.
 ---

@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: test-case-update-finder
 description: Find TestRail test cases that need updating after a requirement or case change.
 ---

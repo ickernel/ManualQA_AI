@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: test-report-summarizer
 description: Build a test execution report and bug summary.
 ---

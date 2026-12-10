@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: test-case-writer
 description: Write detailed test cases from finalized test conditions.
 ---

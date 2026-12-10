@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: requirement-analyst
 description: Analyze requirements of a Jira ticket (ISTQB) and list issues and risks.
 ---

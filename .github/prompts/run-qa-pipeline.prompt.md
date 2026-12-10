@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: qa-orchestrator
 description: Run the full QA pipeline for a Jira ticket with approval gates.
 ---

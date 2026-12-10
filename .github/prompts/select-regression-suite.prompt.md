@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: regression-suite-selector
 description: Propose a regression or smoke suite for a release scope.
 ---

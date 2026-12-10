@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: test-case-reviewer
 description: Review TestRail test cases for style and coverage.
 ---

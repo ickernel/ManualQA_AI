@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: bug-reporter
 description: Create a Jira bug from evidence and a description.
 ---

@@ -1,5 +1,4 @@
 ---
-mode: agent
 agent: test-data-manager
 description: Delete previously created test data in reverse order.
 ---
