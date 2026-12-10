@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.vscode/mcp.json
+config/project.yaml
+config/environments.yaml
+config/safety-limits.yaml
+*.log

@@ -1,0 +1,11 @@
+# Copy to config/environments.yaml per project. No secrets here.
+environments:
+  dev:
+    openapi_url: "<URL>"
+    token_env: "DEV_API_TOKEN"
+  qa:
+    openapi_url: "<URL>"
+    token_env: "QA_API_TOKEN"
+  regression:
+    openapi_url: "<URL>"
+    token_env: "REGRESSION_API_TOKEN"

@@ -1,0 +1,13 @@
+# Copy to config/project.yaml per project. No secrets here.
+project_name: "<PROJECT NAME>"
+jira:
+  deployment: "<cloud | data-center>"
+  base_url_env: "JIRA_BASE_URL"
+  token_env: "JIRA_PERSONAL_TOKEN"
+  project_key: "<KEY>"
+  related_tickets_match: "Component/s"
+testrail:
+  deployment: "<cloud | server>"
+  project_ids: ["<ID>"]
+  style_examples_source: "<knowledge/testcase-examples | testrail-folder:<ID>>"
+language: "en"

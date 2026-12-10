@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "jira-bug-only": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["mcp/jira-bug-only-wrapper/server.py"],
+      "env": {
+        "JIRA_PERSONAL_TOKEN": "${env:JIRA_PERSONAL_TOKEN}",
+        "JIRA_BASE_URL": "${env:JIRA_BASE_URL}"
+      }
+    },
+    "testrail": {
+      "type": "http",
+      "url": "<TESTRAIL_MCP_URL_FROM_TESTRAIL_BETA_DOCS>"
+    },
+    "swagger": {
+      "type": "stdio",
+      "command": "<SWAGGER_MCP_COMMAND>",
+      "args": ["<OPENAPI_URL_FOR_SELECTED_ENVIRONMENT>"]
+    }
+  }
+}

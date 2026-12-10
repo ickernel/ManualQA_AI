@@ -1,0 +1,6 @@
+# Copy to config/safety-limits.yaml per project.
+confirm_before_create: true
+confirm_before_delete: true
+delete_only_journal_entities: true
+forbidden_environments: ["prod"]
+max_entities_per_run: "<SET PER PROJECT>"
