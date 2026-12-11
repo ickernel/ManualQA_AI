@@ -2,8 +2,9 @@
 
 Append-only. Never edit or delete existing rows.
 
-| Date | Q | Change | From | To | Reference |
+| Timestamp | Q | Change | From | To | Reference |
 |---|---|---|---|---|---|
-| <YYYY-MM-DD> | Q4 | Answered | Open | A | - |
-| <YYYY-MM-DD> | Q20 | Conflict | Answered | Conflict with Q4 | Q21 |
-| <YYYY-MM-DD> | Q4 | Superseded | Answered | Superseded by Q21 | Q21 |
+| <YYYY-MM-DD HH:MM> | Q4 | Asked | - | <full question and options> | RA |
+| <YYYY-MM-DD HH:MM> | Q4 | Answered | Open | B | - |
+| <YYYY-MM-DD HH:MM> | Q30 | Conflict | Answered | Conflict with Q4 | Q31 |
+| <YYYY-MM-DD HH:MM> | Q4 | Superseded | Conflict | Superseded by Q31 | Q31 |

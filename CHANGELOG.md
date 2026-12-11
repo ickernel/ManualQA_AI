@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 - 2026-12-11
+- `qa-question-protocol` reworked after review: single priority scale, own-variant letter X, cross-stage contradictions, resume rules, multi-line question template, local folder for work without a ticket.
+- Added `docs/examples/qa-question-flow.md`; updated templates, `artifact-standards`, `approved-writes`; global file now only references the protocol.
+
 ## 0.1.2 - 2026-12-11
 - Implemented skill `qa-question-protocol`; added `qa-answers.md` and `qa-answers-history.md` templates in `docs/templates/`. Unresolved Blocking questions stop the stage.
 

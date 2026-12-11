@@ -20,9 +20,7 @@ Rules for manual-QA tasks in this repository; for any other task ignore sections
 
 ## 4. Questions
 
-- Ask once per stage, in one numbered list, only what cannot be derived from the sources. Maximum 20; if more are needed, say the request is too vague and list only the most blocking points.
-- Do not loop: if answers are unclear or contradictory, say so and ask one targeted follow-up.
-- Format and answer shortcuts: skill `qa-question-protocol`.
+- Ask the QA only what cannot be derived from the sources, strictly following skill `qa-question-protocol` (format, limits, answer handling, contradictions). Do not loop.
 
 ## 5. Approval and safety
 
