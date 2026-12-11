@@ -21,8 +21,8 @@ Global limits (once per stage, max 20, no loops) are in `.github/copilot-instruc
 
 - Accepted forms: `1A, 2C, 3: own text`, `all recommended`, `1A, 3C, rest: recommended`.
 - "ok", "as you wish" and similar: if one question was asked, or the QA refers to a number, treat as the recommended option and record `accepted-by-default`. If several questions are open and the target is unclear, treat as ambiguous: Open question, plus one follow-up for Blocking ones.
-- "don't know" or no answer: record as an Open question marked Blocking or Non-blocking and continue. Work that depends on a Blocking open question stays Draft and is not approved or written to external systems.
-- Every question gets at most one follow-up round. If still unresolved, record it as an Open question (Blocking or Non-blocking) and move on.
+- "don't know" or no answer: record as an Open question marked Blocking or Non-blocking. Non-blocking: continue. Blocking: do not proceed; report what is blocked and wait for the QA.
+- Every question gets at most one follow-up round. If still unresolved, record it as an Open question: continue if Non-blocking, stop and wait for the QA if Blocking.
 
 ## Contradictions
 
