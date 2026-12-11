@@ -10,4 +10,7 @@ testrail:
   deployment: "<cloud | server>"
   project_ids: ["<ID>"]
   style_examples_source: "<knowledge/testcase-examples | testrail-folder:<ID>>"
+istqb:
+  foundation_syllabus_version: "<VERSION>"
+  test_analyst_syllabus_version: "<VERSION>"
 language: "en"
