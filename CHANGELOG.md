@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 - 2026-12-11
+- Implemented skill `qa-question-protocol`; added `qa-answers.md` and `qa-answers-history.md` templates in `docs/templates/`.
+
 ## 0.1.1 - 2026-12-11
 - Trimmed `copilot-instructions.md` to core rules; detailed rules moved to skills (`artifact-standards`, `approved-writes`, `testrail-conventions`, `jira-related-tickets-search`, `nonfunctional-checklist`).
 - English-only: removed language rules and per-file language remarks.
