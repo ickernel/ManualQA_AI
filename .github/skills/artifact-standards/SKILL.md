@@ -11,4 +11,5 @@ Status: stub, not implemented. Intended content:
 - IDs: `RA-001`, `COND-001`, `TC-001`, unique within a ticket; cross-ticket form `<KEY>/COND-001`.
 - Traceability: `traceability.csv` canonical, `traceability.md` generated from it (see skill `traceability-matrix`).
 - Definition of Done: source cited, ID assigned, traceability link present, no duplicates, `Open questions / Assumptions` section present (Open question IDs only, texts live in `qa-answers.md`, plus assumptions). Per-type checklists: `docs/artifact-standards.md`.
+- Stage inputs: an artifact used as input must be Approved and free of `Needs re-check`; otherwise stop and report.
 - Long lists go into a file under `artifacts/` and the reply links to it.

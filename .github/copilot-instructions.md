@@ -43,7 +43,7 @@ If an MCP tool is unavailable or fails, stop and report; do not fabricate result
 
 ## 7. Workflow
 
-- One stage per response; the next only after QA approval. Several stages only on explicit request, still stopping at every approval gate and unresolved question.
+- One stage per response; the next only after QA approval. Several stages only on explicit request, still stopping at every approval gate and unresolved question. A stage uses only inputs that are Approved and free of `Needs re-check`; otherwise stop and report.
 - Agents are standalone and directly callable; the orchestrator only passes artifacts through files.
 - Artifacts live in `artifacts/<TICKET-KEY>/`; formats, IDs, headers, traceability and Definition of Done: skill `artifact-standards`.
 - End every response with: Done / Waiting for QA / Next steps.

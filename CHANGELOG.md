@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 - 2026-12-11
+- `qa-question-protocol` second review: working assumptions, round 2, limits semantics, answer parsing, reminders scope, history with sequence number and terminal date, stage input gate; legend moved to templates.
+- All agents now list `qa-question-protocol`.
+
 ## 0.1.3 - 2026-12-11
 - `qa-question-protocol` reworked after review: single priority scale, own-variant letter X, cross-stage contradictions, resume rules, multi-line question template, local folder for work without a ticket.
 - Added `docs/examples/qa-question-flow.md`; updated templates, `artifact-standards`, `approved-writes`; global file now only references the protocol.
