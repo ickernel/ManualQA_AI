@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 - 2026-12-11
+- `qa-question-protocol`: no invented assumptions (`Not assessed`), later answers re-check assumptions, re-approval after arbitration, history legend, one `date` call per response, answers from other tickets not reused automatically.
+- Implemented skill `artifact-standards` (header, status lifecycle, citations, IDs, common Definition of Done) and `docs/artifact-standards.md` (per-type sections and checklists).
+
 ## 0.1.4 - 2026-12-11
 - `qa-question-protocol` second review: working assumptions, round 2, limits semantics, answer parsing, reminders scope, history with sequence number and terminal date, stage input gate; legend moved to templates.
 - All agents now list `qa-question-protocol`.

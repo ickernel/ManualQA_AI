@@ -1,3 +1,48 @@
-# Artifact standards and Definition of Done
+# Artifact standards: sections and Definition of Done per type
 
-Status: stub, not implemented. For each artifact (requirement analysis, test conditions, test cases, traceability matrix, bug report, mock document, test data journal, reports) define required sections and a done checklist. Every finding cites its source and every item has a stable ID. Language is English. Keep the checklists short and verifiable.
+Common rules (header, status lifecycle, citations, IDs): skill `artifact-standards`. Each type below lists required sections and a done checklist in addition to the common Definition of Done.
+
+## 01-requirement-analysis.md
+
+- Sections: Requirement summary (source ticket), Findings (`RA-001`: type, confidence, source, description, question ID), Risks, Related tickets, Non-functional aspects, Clarified requirements (local version after the QA's answers), Open questions / Assumptions.
+- Done: every finding and risk has a source and confidence; related-ticket search states the JQL, result count and whether results were truncated; non-functional aspects are covered even if requirements are silent (empty items state why); the clarified requirements reflect all answers; no ticket was edited.
+
+## 02-test-conditions.md
+
+- Sections: Conditions table (`COND-001`: description, technique, source, functional or non-functional), Questions, Open questions / Assumptions.
+- Done: every condition names an ISTQB technique and cites an acceptance criterion or requirement sentence; every acceptance criterion is covered or marked not covered with a reason; no duplicate conditions; traceability updated.
+
+## 03-test-cases.md
+
+- Sections: Cases (`TC-001`: title, preconditions, steps with an expected result per step, covered conditions, References = Jira key, TestRail ID after creation, type, priority), Open questions / Assumptions.
+- Done: every case covers at least one condition; every step has an expected result; style follows skill `test-case-style-guide`; a duplicate search in TestRail is stated; the `TC-001 -> C<id>` mapping is recorded after creation.
+
+## traceability.csv / traceability.md
+
+- Columns: requirement or acceptance criterion reference, `COND` IDs, `TC` IDs, TestRail ID, coverage status (covered, uncovered, obsolete).
+- Done: no orphan conditions or cases; uncovered criteria are listed explicitly; the Markdown table is regenerated from the CSV.
+
+## bugs/<slug>.md
+
+- Sections: fields of the bug template (`knowledge/bug-templates/`), Evidence (attachments list), Duplicate search (JQL, result count, truncated or not), Jira key and URL after creation.
+- Done: all template fields filled or marked not applicable; evidence listed; duplicate search stated; credentials and personal data replaced with placeholders; only a Bug was created.
+
+## mock-documents/
+
+- Files: the generated document plus `<name>.meta.md` (document type, parameters, generation date, "synthetic").
+- Done: the document matches the bank sample for its type; all data is synthetic; no real personal data.
+
+## test-data-journal.json
+
+- Entries: environment, endpoint, entity type, entity ID, sequence number, status (created or deleted).
+- Done: every created entity is journaled before the next step; deletion follows reverse creation order and updates the status; nothing outside the journal is deleted.
+
+## reports/<name>.md
+
+- Sections: Scope, Environment, Results, Requirement coverage, Open bugs by severity and component, Risks, Recommendations.
+- Done: every number comes from TestRail or Jira tool results; missing data is stated as missing.
+
+## actions-log.md
+
+- Columns: sequence number, date (from the terminal), action, target, ID.
+- Done: every approved write and every status change to Approved is logged.
