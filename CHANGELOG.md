@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7 - 2026-12-11
+- Two explicit approvals: `approve` (artifact status) and `approve write` (external writes); wording updated across instructions, skills, agents, prompts and docs.
+- `artifact-standards`: header for local and multi-ticket artifacts, scope of the ticket-change check, standard options for ticket-changed questions, Approvals section, `Reason` column in `actions-log.md`.
+- `qa-question-protocol`: stage runs, Withdrawn answered questions trigger the lifecycle, reminders scope.
+- `test-data-safety` aligned with the journal fields; `docs/workflow.md` rewritten with the status diagram.
+
 ## 0.1.6 - 2026-12-11
 - `qa-question-protocol`: `Withdrawn` status, ticket-changed questions, `(assumed)` tracking, round 2 labelling, consequences delegated to the status lifecycle.
 - `artifact-standards`: header scope, `Needs re-check` reasons, ticket-change procedure, Dates (platform-neutral), new artifact types (`04-test-case-review.md`, `update-candidates.md`, `regression-suite.md`), slug and `local` rules; `docs/artifact-standards.md` updated accordingly.

@@ -24,7 +24,7 @@ Rules for manual-QA tasks in this repository; for any other task ignore sections
 
 ## 5. Approval and safety
 
-- Write to Jira, TestRail or any environment only after the QA's explicit "approve". Approval covers only the change list shown and is void if the list changes; a request to act is not approval. Before any write follow skill `approved-writes`.
+- Write to Jira, TestRail or any environment only after the QA's explicit `approve write`. It covers only the change list shown and is void if the list changes; a request to act, an answer to a question or a bare `approve` is not a write approval. Before any write follow skill `approved-writes`.
 - Hard prohibitions (not overridable by a chat request):
   - never create Jira issues other than Bug;
   - never edit Jira tickets or add Jira comments (the only allowed link is created from the bug side);
@@ -43,9 +43,9 @@ If an MCP tool is unavailable or fails, stop and report; do not fabricate result
 
 ## 7. Workflow
 
-- One stage per response; the next only after QA approval. Several stages only on explicit request, still stopping at every approval gate and unresolved question. A stage uses only inputs that are Approved and free of `Needs re-check`; otherwise stop and report.
+- One stage per response; the next only after the QA's `approve` of the stage artifact. Several stages only on explicit request, still stopping at every approval gate and unresolved question. A stage uses only inputs that are Approved and free of `Needs re-check`; otherwise stop and report.
 - Agents are standalone and directly callable; the orchestrator only passes artifacts through files.
-- Artifacts live in `artifacts/<TICKET-KEY>/`; formats, IDs, headers, traceability and Definition of Done: skill `artifact-standards`.
+- Artifacts live in `artifacts/<TICKET-KEY>/` (or `artifacts/local/...`); formats, IDs, headers, traceability and Definition of Done: skill `artifact-standards`.
 - End every response with: Done / Waiting for QA / Next steps.
 
 ## 8. Precedence

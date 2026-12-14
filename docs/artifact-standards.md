@@ -20,17 +20,17 @@ Common rules (header, status lifecycle, dates, citations, IDs): skill `artifact-
 ## 04-test-case-review.md
 
 - Sections: Scope (TestRail case IDs or section), Findings (`RV-001`: case ID, category, confidence, source, proposed change), Proposed rewritten cases (`Was / Will be`), Open questions / Assumptions.
-- Done: every finding cites TestRail URL, case ID and step; categories cover style, coverage, duplicates, clarity and traceability; rewritten cases come with a change list; nothing is written to TestRail before approval.
+- Done: every finding cites TestRail URL, case ID and step; categories cover style, coverage, duplicates, clarity and traceability; rewritten cases come with a change list; nothing is written to TestRail before `approve write`.
 
 ## update-candidates.md
 
 - Sections: Trigger (changed requirement or case, with source), Search (query or section, result count, truncated or not), Candidates (`UPD-001`: case ID, step or expected result to update, reason with source, proposed change), Open questions / Assumptions.
-- Done: the search is stated; every candidate cites the case ID and the exact place; every reason cites the changed requirement; TestRail stays untouched until approval.
+- Done: the search is stated; every candidate cites the case ID and the exact place; every reason cites the changed requirement; TestRail stays untouched until `approve write`.
 
 ## regression-suite.md
 
 - Sections: Scope (release or tickets), Selection criteria used, Suite (case ID, one-line rationale, priority or risk), Excluded or stale cases, Coverage gaps, Open questions / Assumptions.
-- Done: every case has a rationale; stale or outdated cases are flagged, not silently included; gaps are listed; the suite is created in TestRail only after approval.
+- Done: every case has a rationale; stale or outdated cases are flagged, not silently included; gaps are listed; the suite is created in TestRail only after `approve write`.
 
 ## traceability.csv / traceability.md
 
@@ -59,5 +59,5 @@ Common rules (header, status lifecycle, dates, citations, IDs): skill `artifact-
 
 ## actions-log.md
 
-- Columns: sequence number, date, action, target, ID.
+- Columns: sequence number, date, action, target, ID, reason.
 - Done: every approved write, every status change to Approved and every approved update of an Approved artifact (file, IDs, reason `Q<N>`) is logged.
