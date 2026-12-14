@@ -1,6 +1,6 @@
 ---
 name: artifact-standards
-description: Location, header, status lifecycle, source citation, IDs, traceability and Definition of Done for every artifact the agents produce.
+description: Location, header, status lifecycle, dates, source citation, IDs, traceability and Definition of Done for every artifact the agents produce.
 ---
 
 # Artifact standards
@@ -10,29 +10,35 @@ Per-type sections and checklists: `docs/artifact-standards.md`. Question and ans
 ## Location and language
 
 - Language: English. Format: Markdown (traceability also CSV).
-- Folder: `artifacts/<TICKET-KEY>/`; without a ticket: `artifacts/local/<date>-<slug>/`.
-- Files: `01-requirement-analysis.md`, `02-test-conditions.md`, `03-test-cases.md`, `traceability.csv` (canonical), `traceability.md` (generated from the CSV, never edited by hand), `qa-answers.md`, `qa-answers-history.md`, `actions-log.md`, `bugs/`, `mock-documents/`, `test-data-journal.json`, `reports/`.
+- Folder: `artifacts/<TICKET-KEY>/`; without a ticket: `artifacts/local/<YYYY-MM-DD>-<slug>/`. Slug: lowercase kebab-case, at most 5 words. In cross-references use the folder name instead of `<KEY>` for `local` folders. The same slug rule applies to `bugs/<slug>.md`.
+- Files: `01-requirement-analysis.md`, `02-test-conditions.md`, `03-test-cases.md`, `04-test-case-review.md`, `update-candidates.md`, `regression-suite.md`, `traceability.csv` (canonical), `traceability.md` (generated from the CSV, never edited by hand), `qa-answers.md`, `qa-answers-history.md`, `actions-log.md`, `bugs/`, `mock-documents/`, `test-data-journal.json`, `reports/`.
 - Long lists go into a file under `artifacts/`; the reply links to it.
+
+## Dates
+
+Use the current UTC date as `YYYY-MM-DD` taken from the terminal, once per response. Linux/macOS: `date -u +%F`. PowerShell: `(Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')`. If the terminal is unavailable write `unknown`; never invent a date.
 
 ## Header
 
-Every artifact starts with:
+Markdown stage artifacts (`01`-`04`, `update-candidates.md`, `regression-suite.md`, `bugs/*.md`, `reports/*.md`) start with:
 
 ```
 Ticket: <KEY>
 Jira updated: <timestamp from Jira at the time of work>
 Status: Draft | Approved
-Needs re-check: Q<N>[, Q<M>]   (only when set)
+Needs re-check: <reason>[, <reason>]   (only when set; reason = Q<N> or ticket-changed)
 ```
 
-Before the next stage compare `Jira updated` with the current value; if it changed, report it and ask.
+CSV, JSON, mock documents, `traceability.md`, `qa-answers*.md` and `actions-log.md` have no such header (`qa-answers*.md` and `actions-log.md` follow their own templates).
+
+Before the next stage compare `Jira updated` with the header value. If it changed, re-read the requirement-relevant fields (summary, description, acceptance criteria, status, links) and compare them with the Requirement summary in `01-requirement-analysis.md`. If they differ: set Draft with `Needs re-check: ticket-changed`, show the differences and ask the QA how to proceed (Blocking question per skill `qa-question-protocol`). If they do not differ: only update `Jira updated`.
 
 ## Status lifecycle
 
 1. A new artifact is Draft.
-2. It becomes Approved only after the QA's explicit "approve" at the end of its stage; record it in `actions-log.md`.
-3. A changed answer, a contradiction (skill `qa-question-protocol`) or a changed ticket sets it back to Draft with `Needs re-check: Q<N>` (or the reason, for a changed ticket).
-4. The QA's "approve" of a `Was / Will be` list that closes all `Needs re-check` marks removes the marks and sets Approved again; record it in `actions-log.md`.
+2. It becomes Approved only after the QA's explicit "approve" at the end of its stage. If a Blocking question is open, do not approve: list the blocking questions and wait. Record the approval in `actions-log.md`.
+3. Set it back to Draft with `Needs re-check: <reason>` when an answer it relies on changes, a contradiction involves it (skill `qa-question-protocol`) or the ticket changed.
+4. A `Was / Will be` list approved by the QA that closes all reasons of an artifact removes its `Needs re-check` marks. If the artifact was Approved before the marks were set, it becomes Approved again (record it in `actions-log.md`); a never-approved Draft stays Draft.
 5. A stage uses only inputs that are Approved and free of `Needs re-check`; otherwise stop and report.
 
 ## Source citation
@@ -45,15 +51,14 @@ Before the next stage compare `Jira updated` with the current value; if it chang
 
 ## IDs
 
-- `RA-001` (requirement findings), `COND-001` (test conditions), `TC-001` (test cases), `Q<N>` (questions); unique within a ticket; cross-ticket form `<KEY>/COND-001`.
-- IDs are stable: never renumber or reuse; a removed item is marked `Obsolete` with a reason.
+- `RA-001` (requirement findings), `COND-001` (test conditions), `TC-001` (test cases), `RV-001` (review findings), `UPD-001` (update candidates), `Q<N>` (questions); unique within a ticket; cross-ticket form `<KEY>/COND-001`.
+- IDs are stable: never renumber or reuse; a removed item is marked `Obsolete` with a reason (questions use the status `Withdrawn`).
 - After a case is created in TestRail, record the mapping `TC-001 -> C<id>` in the traceability.
 
 ## Definition of Done (all artifacts)
 
-- Header present and status correct.
+- Header present (where required) and status correct.
 - Source cited for every finding; confidence (High, Medium, Low) on findings and risks.
 - IDs assigned; traceability link present where applicable; no duplicates.
-- `Open questions / Assumptions` section present: Open question IDs only (texts live in `qa-answers.md`) plus assumptions.
+- `Open questions / Assumptions` section present: Open question IDs only (texts live in `qa-answers.md`), plus every `Assumption (Q<N>)` and `Not assessed (Q<N>)` item.
 - No credentials or personal data (placeholders instead).
-- Approved only with no Blocking question open.

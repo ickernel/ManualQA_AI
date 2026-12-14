@@ -1,6 +1,6 @@
 # QA answers history: <TICKET-KEY>
 
-Append-only. Never edit or delete existing rows. Date: output of `date -u +%F`; if the terminal is unavailable write `unknown`.
+Append-only. Never edit or delete existing rows. Date: see skill `artifact-standards` (Dates).
 
 | # | Date | Q | Change | From | To | Reference |
 |---|---|---|---|---|---|---|
@@ -12,6 +12,6 @@ Append-only. Never edit or delete existing rows. Date: output of `date -u +%F`; 
 
 ## Legend
 
-- **Change:** Asked, Answered, Priority changed, Conflict, Superseded.
+- **Change:** Asked, Answered, Priority changed, Conflict, Superseded, Withdrawn.
 - **From / To:** previous and new status, priority or answer.
-- **Reference:** stage code or the Q that caused the change.
+- **Reference:** stage code (e.g. `RA`, `COND round 2`) or the Q that caused the change.

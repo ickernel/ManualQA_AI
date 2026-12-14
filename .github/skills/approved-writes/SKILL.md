@@ -9,4 +9,4 @@ Status: stub, not implemented. Intended content:
 - Wait for the QA's explicit "approve"; approval is void if the list changes; an answer to a question is never approval.
 - Before creating, check that the entity does not already exist.
 - On partial failure stop, report exactly what was done and what was not, and never retry blindly.
-- Record every approved write in `artifacts/<TICKET-KEY>/actions-log.md` (action, target, ID, time).
+- Record every approved write in `artifacts/<TICKET-KEY>/actions-log.md` (sequence number, date, action, target, ID).

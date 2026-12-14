@@ -13,6 +13,6 @@ Current state of all questions. History of changes: `qa-answers-history.md`.
 - **Priority:** Blocking, High, Medium, Low.
 - **Stage:** RA (requirement analysis), COND (test conditions), TC (test cases), REV (test case review), UPD (find cases to update), BUG (bug report), DATA (test data), DOC (mock documents), REG (regression/smoke selection), RPT (reports).
 - **Question:** one short line; the full text is in the history.
-- **Answer:** option letter plus short meaning (`B: discount after tax`), or the own text for X.
-- **Status:** Open, Answered, Conflict, Superseded by Qn.
-- **Applied to:** artifact IDs, filled when the answer is applied.
+- **Answer:** option letter plus short meaning (`B: discount after tax`); for X one sentence summarizing the own variant (full text in the history).
+- **Status:** Open, Answered, Conflict, Superseded by Qn, Withdrawn.
+- **Applied to:** artifact IDs, filled when the answer is applied; items that rely on an assumption are added as `RA-004 (assumed)`.

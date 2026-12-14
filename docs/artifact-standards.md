@@ -1,6 +1,6 @@
 # Artifact standards: sections and Definition of Done per type
 
-Common rules (header, status lifecycle, citations, IDs): skill `artifact-standards`. Each type below lists required sections and a done checklist in addition to the common Definition of Done.
+Common rules (header, status lifecycle, dates, citations, IDs): skill `artifact-standards`. Each type below lists required sections and a done checklist in addition to the common Definition of Done.
 
 ## 01-requirement-analysis.md
 
@@ -9,17 +9,32 @@ Common rules (header, status lifecycle, citations, IDs): skill `artifact-standar
 
 ## 02-test-conditions.md
 
-- Sections: Conditions table (`COND-001`: description, technique, source, functional or non-functional), Questions, Open questions / Assumptions.
+- Sections: Conditions table (`COND-001`: description, technique, source, functional or non-functional), Open questions / Assumptions.
 - Done: every condition names an ISTQB technique and cites an acceptance criterion or requirement sentence; every acceptance criterion is covered or marked not covered with a reason; no duplicate conditions; traceability updated.
 
 ## 03-test-cases.md
 
-- Sections: Cases (`TC-001`: title, preconditions, steps with an expected result per step, covered conditions, References = Jira key, TestRail ID after creation, type, priority), Open questions / Assumptions.
+- Sections: Cases (`TC-001`: title, preconditions, steps with an expected result per step, covered conditions, References = Jira key, TestRail ID after creation, type, priority, component, automation status if the field exists in the project), Open questions / Assumptions.
 - Done: every case covers at least one condition; every step has an expected result; style follows skill `test-case-style-guide`; a duplicate search in TestRail is stated; the `TC-001 -> C<id>` mapping is recorded after creation.
+
+## 04-test-case-review.md
+
+- Sections: Scope (TestRail case IDs or section), Findings (`RV-001`: case ID, category, confidence, source, proposed change), Proposed rewritten cases (`Was / Will be`), Open questions / Assumptions.
+- Done: every finding cites TestRail URL, case ID and step; categories cover style, coverage, duplicates, clarity and traceability; rewritten cases come with a change list; nothing is written to TestRail before approval.
+
+## update-candidates.md
+
+- Sections: Trigger (changed requirement or case, with source), Search (query or section, result count, truncated or not), Candidates (`UPD-001`: case ID, step or expected result to update, reason with source, proposed change), Open questions / Assumptions.
+- Done: the search is stated; every candidate cites the case ID and the exact place; every reason cites the changed requirement; TestRail stays untouched until approval.
+
+## regression-suite.md
+
+- Sections: Scope (release or tickets), Selection criteria used, Suite (case ID, one-line rationale, priority or risk), Excluded or stale cases, Coverage gaps, Open questions / Assumptions.
+- Done: every case has a rationale; stale or outdated cases are flagged, not silently included; gaps are listed; the suite is created in TestRail only after approval.
 
 ## traceability.csv / traceability.md
 
-- Columns: requirement or acceptance criterion reference, `COND` IDs, `TC` IDs, TestRail ID, coverage status (covered, uncovered, obsolete).
+- Columns: requirement or acceptance criterion reference, `COND` IDs, `TC` IDs, TestRail ID, coverage status (Covered, Uncovered, Obsolete).
 - Done: no orphan conditions or cases; uncovered criteria are listed explicitly; the Markdown table is regenerated from the CSV.
 
 ## bugs/<slug>.md
@@ -34,7 +49,7 @@ Common rules (header, status lifecycle, citations, IDs): skill `artifact-standar
 
 ## test-data-journal.json
 
-- Entries: environment, endpoint, entity type, entity ID, sequence number, status (created or deleted).
+- Entries: environment, endpoint, entity type, entity ID, sequence number, date, source (test case or precondition), status (created or deleted).
 - Done: every created entity is journaled before the next step; deletion follows reverse creation order and updates the status; nothing outside the journal is deleted.
 
 ## reports/<name>.md
@@ -44,5 +59,5 @@ Common rules (header, status lifecycle, citations, IDs): skill `artifact-standar
 
 ## actions-log.md
 
-- Columns: sequence number, date (from the terminal), action, target, ID.
-- Done: every approved write and every status change to Approved is logged.
+- Columns: sequence number, date, action, target, ID.
+- Done: every approved write, every status change to Approved and every approved update of an Approved artifact (file, IDs, reason `Q<N>`) is logged.

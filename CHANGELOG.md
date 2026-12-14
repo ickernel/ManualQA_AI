@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 - 2026-12-11
+- `qa-question-protocol`: `Withdrawn` status, ticket-changed questions, `(assumed)` tracking, round 2 labelling, consequences delegated to the status lifecycle.
+- `artifact-standards`: header scope, `Needs re-check` reasons, ticket-change procedure, Dates (platform-neutral), new artifact types (`04-test-case-review.md`, `update-candidates.md`, `regression-suite.md`), slug and `local` rules; `docs/artifact-standards.md` updated accordingly.
+
 ## 0.1.5 - 2026-12-11
 - `qa-question-protocol`: no invented assumptions (`Not assessed`), later answers re-check assumptions, re-approval after arbitration, history legend, one `date` call per response, answers from other tickets not reused automatically.
 - Implemented skill `artifact-standards` (header, status lifecycle, citations, IDs, common Definition of Done) and `docs/artifact-standards.md` (per-type sections and checklists).
